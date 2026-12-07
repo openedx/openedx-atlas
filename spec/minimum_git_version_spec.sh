@@ -1,4 +1,4 @@
-# The `git sparse-checkout` subcommand was introduced in 2.25.0
+# The minimum supported git version is 2.34.0, the git in Ubuntu 22.04.
 
 Describe 'Works on version 2.40.0'
   git() {
@@ -14,9 +14,9 @@ Describe 'Works on version 2.40.0'
 End
 
 
-Describe 'Works on version 2.25.0'
+Describe 'Works on version 2.34.0'
   git() {
-    echo "git version 2.25.0"
+    echo "git version 2.34.0"
   }
 
   Include ./atlas
@@ -51,20 +51,20 @@ Describe 'Fails on Apple git 2.19.3 / Apple Git-50'
 
   It 'Detect the version correctly and fails'
     When call check_git_version
-    The output should equal 'Git version 2.19.3 is not supported. Please upgrade to 2.25.0 or higher.'
+    The output should equal 'Git version 2.19.3 is not supported. Please upgrade to 2.34.0 or higher.'
     The status should be failure
   End
 End
 
 
-Describe 'Require git version 2.25.0 at least'
+Describe 'Require git version 2.34.0 at least'
   git() {
-    echo "git version 2.20.1"
+    echo "git version 2.33.1"
   }
 
   It 'Print error message'
     When run source ./atlas pull --silent test_dir:dir
-    The output should equal 'Git version 2.20.1 is not supported. Please upgrade to 2.25.0 or higher.'
+    The output should equal 'Git version 2.33.1 is not supported. Please upgrade to 2.34.0 or higher.'
     The status should be failure
   End
 End
@@ -77,7 +77,7 @@ Describe 'Fails at v1.x versions of git'
 
   It 'Print error message'
     When run source ./atlas pull --silent test_dir:dir
-    The output should equal 'Git version 1.7 is not supported. Please upgrade to 2.25.0 or higher.'
+    The output should equal 'Git version 1.7 is not supported. Please upgrade to 2.34.0 or higher.'
     The status should be failure
   End
 End
