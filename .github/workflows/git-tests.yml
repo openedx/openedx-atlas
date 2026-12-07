@@ -15,20 +15,18 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-22.04
+          - os: ubuntu-24.04
             git_version: default
 
           - os: ubuntu-latest
             git_version: default
 
-          - os: ubuntu-22.04
+          - os: ubuntu-24.04
             git_version: 2.40.1
 
-          - os: ubuntu-22.04
-            git_version: 2.30.2
-
-          - os: ubuntu-latest
-            git_version: 2.25.1
+          # The minimum version atlas supports, see check_git_version in ./atlas
+          - os: ubuntu-24.04
+            git_version: 2.34.1
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
