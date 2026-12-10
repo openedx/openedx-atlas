@@ -106,11 +106,11 @@ cd ..
 mkdir -p local_dir
 Done.
 Copying translations from "./translations_TEMP/pull_directory" to "./local_dir"...
-cp -r ./translations_TEMP/pull_directory/* local_dir/
+cp -R ./translations_TEMP/pull_directory/* local_dir/
 mkdir -p new/local_dir2
 Done.
 Copying translations from "./translations_TEMP/pull_dir2" to "./new/local_dir2"...
-cp -r ./translations_TEMP/pull_dir2/* new/local_dir2/
+cp -R ./translations_TEMP/pull_dir2/* new/local_dir2/
 mkdir -p local_dir3
 Done.
 Copying translations from "./translations_TEMP/missing_pull_dir" to "./local_dir3"...

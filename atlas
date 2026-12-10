@@ -450,7 +450,9 @@ display_pull_params() {
 }
 
 check_git_version() {
-  MINIMUM_GIT_VERSION="2.25.0"  # The `git sparse-checkout` subcommand was introduced in 2.25.0
+  # 2.34 is the git in Ubuntu 22.04, the oldest base image atlas runs on in Tutor.
+  # (`git sparse-checkout` itself exists since 2.25.0.)
+  MINIMUM_GIT_VERSION="2.34.0"
   GIT_VERSION=$(git --version | grep 'git version' | sed -e 's/ .Apple Git-.*//gI' | sed -e 's/git version //g')
 
   # Check if GIT_VERSION is a valid version number
@@ -617,7 +619,7 @@ pull_translations() {
 
     if directory_exists "$directory_from";
     then
-      cp -r "${directory_from}"/* "${directory_to}"/ || exit 1
+      cp -R "${directory_from}"/* "${directory_to}"/ || exit 1
     else
       if [ -z "$SILENT" ];
       then
